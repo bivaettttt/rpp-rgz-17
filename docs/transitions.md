@@ -27,10 +27,10 @@
 | revision | expire | system | Событие таймера (3 дня) | expired |
 | checking | proofread | proofreader | P=∅, L=∅ | checking |
 | checking | proofread | proofreader | P=∅, L=approved, R=approved | ready |
-| checking | proofread | proofreader | P=∅, L≠∅, L=rejected или R=rejected | rejected |
+| checking | proofread | proofreader | P=∅, L≠∅, (L=rejected или R=rejected) | rejected |
 | checking | legal_check | lawyer | L=∅, P=∅ | checking |
 | checking | legal_check | lawyer | L=∅, P=approved, R=approved | ready |
-| checking | legal_check | lawyer | L=∅, P≠∅, P=rejected или R=rejected | rejected |
+| checking | legal_check | lawyer | L=∅, P≠∅, (P=rejected или R=rejected) | rejected |
 | ready | publish | editor | — | published |
 
 Создание — отдельная операция `create` с начальным состоянием `draft`. `submit` допускает правку title и text. `proofread` и `legal_check` требуют соответствующего результата. Повторный результат запрещён. После обеих проверок статус вычисляется автоматически в транзакции второй проверки. `expire` вызывается ролью system вручную, фактическое время не проверяется. Из конечных состояний переходов нет.
