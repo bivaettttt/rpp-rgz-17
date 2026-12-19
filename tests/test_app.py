@@ -24,7 +24,7 @@ def act(id, action, role, **data):
 
 def test_create():
     article = create()
-    assert article['status'] == 'published'
+    assert article['status'] == 'draft'
     assert article['number'].startswith('ART-')
     assert client.get(f"{URL}/{article['id']}").json() == article
     history = client.get(f"{URL}/{article['id']}/history").json()
